@@ -164,7 +164,7 @@ class ScreenRecorderService : Service() {
             val workHandler = Handler(thread.looper).also { handler = it }
 
             val manager = getSystemService(MediaProjectionManager::class.java)
-            val mp = manager.getMediaProjection(resultCode, data)
+            val mp = manager.getMediaProjection(resultCode, data) ?: return false
             //Android 14 起，创建虚拟显示前必须先注册回调
             mp.registerCallback(object : MediaProjection.Callback() {
                 override fun onStop() {
